@@ -61,7 +61,6 @@ Facilitates bi-directional communication between the devices and the cloud.
 > The first one implements data calculations, while the second one triggers sending email when machines on a production line experience new errors.
 
 ### Data Storage in Azure Containers and Calculations <a name="subparagraph1"></a> 
-![the screenshot of all the containers](https://github.com/doublebubblemethod/SoftClientX/blob/main/containers.jpg)
 Study queries here: [queries for calculations](https://github.com/doublebubblemethod/SoftManagerX/blob/main/SAJ_process_data)   
 
 > All Data Storage Containers house the output of the 'process-data' Stream Analytics Job. 
@@ -77,7 +76,7 @@ The production percent is determined using the production-rate logic which invol
 Formula: Production Percent = (Good Count / (Good Count + Bad Count)) * 100
 
 Sample data: 
-![this screenshot shows a sample data](https://github.com/doublebubblemethod/SoftClientX/blob/main/production%20rate.jpg)
+![this screenshot shows a kpi sample data](https://github.com/doublebubblemethod/SoftClientX/blob/a09bc5dd4962bbadd22751308e8f062627200e52/kpi%20sample.jpg)
 
 **Container: average-temperature:**
 
@@ -87,13 +86,13 @@ This container stores temperature metrics grouped by device, updating it every 1
 * Maximum temperature   
 
 Sample data: 
-![The screenshot of temperature container sample data](https://github.com/doublebubblemethod/SoftClientX/blob/main/temperature%20container.jpg)
+![The screenshot of temperature container sample data](https://github.com/doublebubblemethod/SoftClientX/blob/a09bc5dd4962bbadd22751308e8f062627200e52/temperature%20sample.jpg)
 
 **Container: device-errors-output:  **
  
 Device errors are monitored, and specific conditions (like more than three errors in a minute) trigger actions such as emergency stops. These errors are logged into the device-errors-output container.
 
-![The screenshot shows the sample data inside device-errors-output](https://github.com/doublebubblemethod/SoftClientX/blob/main/%5E._.%5E%202024-06-20%20at%2016.06.19.jpg)
+![The screenshot shows the sample data inside device-errors-output](https://github.com/doublebubblemethod/SoftClientX/blob/a09bc5dd4962bbadd22751308e8f062627200e52/errors%20sample.jpg)
 
 ### Notifications for device errors <a name="subparagraph3"></a> 
 
@@ -103,5 +102,26 @@ Stream Analytics Job Configuration:
 2. Stream Analytics 'process-error-telem' Job: This job filters and processes the telemetry data to identify device errors. Refer to this file to study the query: [query](https://github.com/doublebubblemethod/SoftManagerX/blob/main/SAJ_process_error_telem)
 3. Output to Azure Function: 
   - HTTP Triggered Azure Function: The output from the Stream Analytics job triggers an HTTP request to an Azure Function with the body that contains DeviceName, DeviceError, WorkorderId, EventEnqueuedUtcTime
-  - The Azure Function is designed to handle the incoming data and send the email notification. Refer to the link to study it further: [Azure Function code](https://github.com/doublebubblemethod/SoftManagerX/blob/main/function_app.py)
+There is how the POST request looks like (but using curl command) :  
+```
+curl -X POST \
+  http://<your-function-url>/api/IoT_Postman \
+  -H "Content-Type: application/json" \
+  -d '[
+    {
+      "MachineName": "Device1",
+      "DeviceError": "Overheat",
+      "WorkorderId": "WO12345",
+      "EventEnqueuedUtcTime": "2023-10-01T12:34:56Z"
+    },
+    {
+      "MachineName": "Device2",
+      "DeviceError": "LowBattery",
+      "WorkorderId": "WO67890",
+      "EventEnqueuedUtcTime": "2023-10-01T13:45:67Z"
+    }
+  ]'
 
+```
+  - The Azure Function is designed to handle the incoming data and send the email notification. Refer to the link to study it further: [Azure Function code](https://github.com/doublebubblemethod/SoftManagerX/blob/main/function_app.py)
+The email sample: ![the screenshot of request](https://github.com/doublebubblemethod/SoftManagerX/blob/bf1c1422ad75eba6b5fb0ddc555294b19a66075f/email.jpg)
