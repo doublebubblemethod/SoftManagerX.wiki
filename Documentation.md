@@ -4,10 +4,9 @@
 3. [Device Errors & Direct Methods](#paragraph3)
 4. [KPI & Twin Desired](#paragraph4)
 5. [Business Logic and Calculations](#paragraph5)
- 1. [Azure Stream Analytics](#subparagraph1)
- 2. [Data Storage in Azure Containers](#subparagraph2)
+    1. [Azure Stream Analytics](#subparagraph1)
+    2. [Data Storage in Azure Containers](#subparagraph2)
 6. [Notifications for device errors](#subparagraph3)
-7. [Samples](#paragraph7)
 ## Getting started <a name="paragraph1"></a>
 1. Environment Variables: 
 Configuration settings are loaded from the environment from `.env` file. Key variables include connection string to IoT Hub, its hostname, Blob connection string, container names, service bus connection string, queues names have to be changed.  
